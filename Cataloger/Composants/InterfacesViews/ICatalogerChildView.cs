@@ -1,9 +1,8 @@
-﻿using BaseWinform.Interfaces;
+using BaseWinform.Interfaces;
 
-namespace Cataloger.Views
+namespace Cataloger.Composants.InterfacesViews
 {
     public interface ICatalogerChildView : IChildComposante
     {
-
     }
 }

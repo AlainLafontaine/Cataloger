@@ -1,6 +1,6 @@
-﻿namespace Cataloger.Composantes
+namespace Cataloger.Composants.Bases
 {
-    partial class CatalogerChildComposante
+    partial class CatalogerChildView
     {
         /// <summary> 
         /// Variable nécessaire au concepteur.

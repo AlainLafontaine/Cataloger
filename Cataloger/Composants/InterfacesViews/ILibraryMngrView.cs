@@ -1,4 +1,4 @@
-namespace Cataloger.Views
+namespace Cataloger.Composants.InterfacesViews
 {
     public interface ILibraryMngrView : ICatalogerView
     {
