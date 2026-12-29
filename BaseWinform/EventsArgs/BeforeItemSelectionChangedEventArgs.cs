@@ -8,8 +8,8 @@ namespace BaseWinform.EventsArgs
 {
     public class BeforeItemSelectionChangedEventArgs
     {
-        private int indexCourant;
-        private int indexAvenir;
+        private readonly int indexCourant;
+        private readonly int indexAvenir;
         private bool annulerSelection = false;
 
         public int IndexCourant { get => indexCourant; }

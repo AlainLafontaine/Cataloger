@@ -13,5 +13,7 @@ namespace BaseWinform.Interfaces
         void RemiseAZeroIsDirty();
 
         event EventHandler? InitComposante2;
+        event EventHandler? InitChildComposante;
+        event EventHandler? FinaliseInitChildComposante;
     }
 }

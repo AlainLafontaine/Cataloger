@@ -8,7 +8,7 @@ namespace BaseWinform.Composantes
     [ProvideProperty("IgnoreIsDirty", typeof(BaseEdit))]
     public class IgnoreIsDirtyExtender : Component, IExtenderProvider
     {
-        private readonly Dictionary<BaseEdit, bool> _values = new();
+        private readonly Dictionary<object, bool> _values = new();
 
         // Indique à WinForms que l’extension s’applique à BaseEdit
         public bool CanExtend(object extendee)
@@ -17,13 +17,13 @@ namespace BaseWinform.Composantes
         }
 
         // Lecture de la propriété
-        public bool GetIgnoreIsDirty(BaseEdit control)
+        public bool GetIgnoreIsDirty(object control)
         {
             return _values.TryGetValue(control, out var value) && value;
         }
 
         // Écriture de la propriété
-        public void SetIgnoreIsDirty(BaseEdit control, bool value)
+        public void SetIgnoreIsDirty(object control, bool value)
         {
             _values[control] = value;
         }
@@ -31,16 +31,16 @@ namespace BaseWinform.Composantes
 
     public static class BaseEditIgnoreIsDirtyHelper
     {
-        private static readonly Dictionary<BaseEdit, bool> _values = new();
+        private static readonly Dictionary<string, bool> _values = new();
 
-        public static void SetIgnoreIsDirty(BaseEdit edit, bool value = true)
+        public static void SetIgnoreIsDirty(string name, bool value = true)
         {
-            _values[edit] = value;
+            _values[name] = value;
         }
 
-        public static bool GetIgnoreIsDirty(BaseEdit edit)
+        public static bool GetIgnoreIsDirty(string name)
         {
-            return _values.TryGetValue(edit, out var value) && value;
+            return _values.TryGetValue(name, out var value) && value;
         }
     }
 }

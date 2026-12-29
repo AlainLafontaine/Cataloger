@@ -30,7 +30,7 @@ namespace BaseWinform.Presenters
         /// </summary>
         public ITransfertData? TransfertData { get => Parent.TransfertData; }
         
-        public ITransfertData? RetourneData { get => Parent.TransfertData; }
+        public ITransfertData? RetourneData { get => Parent.RetourneData; }
 
 
         /// <summary>
@@ -40,6 +40,10 @@ namespace BaseWinform.Presenters
 
         public IChildPresenterDataShared ChildPresenterDataShared { get => Parent; }
 
+        public bool ChildPresenterIsDirty
+        {
+            get => Parent.ChildPresenterIsDisty(this.Composante);
+        } 
 
         protected dynamic? _parent = default;
         private I? _composante = default;
@@ -56,9 +60,11 @@ namespace BaseWinform.Presenters
 
         public virtual void InitPresenter(object? sender, EventArgs? e) { Initialise = true; }
 
+        public virtual void FinaliseInitChildComposante(object? sender, EventArgs? e) { }
+
         public virtual void ReleasePresenter() { _composante = default; }
 
-        public virtual void RestorePresenter() { }
+        public virtual void RestorePresenter(bool backToTheFuturActif) { }
 
         public void AfficherMsg(WinformActionMessage msg) => Parent.AfficherMsg(msg);
 

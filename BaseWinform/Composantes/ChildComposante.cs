@@ -7,13 +7,12 @@ namespace BaseWinform.Composantes
 {
     public delegate void EnvoyerMessageHandler(object sender, ChildComposanteMessageEventAgs e);
 
-    public partial class ChildComposante : NavigationCtrl, IBaseComposante
+    public partial class ChildComposante : NavigationCtrl, IChildComposante
     {
         public event EventHandler? InitComposante2;
+        public event EventHandler? InitChildComposante;
+        public event EventHandler? FinaliseInitChildComposante;
 
-        public List<ParametrePresenterURL> Parametres { get => ObtenirParent<BaseComposante>()!.Parametres; }
-        public ITransfertData? TransfertData { get => ObtenirParent<BaseComposante>()!.TransfertData; }
-        
         public void AcceptChanges() => ObtenirParent<BaseComposante>()!.AcceptChanges();
         public void RemiseAZeroIsDirty() => ObtenirParent<BaseComposante>()!.RemiseAZeroIsDirty();
 
@@ -21,8 +20,5 @@ namespace BaseWinform.Composantes
         {
             InitializeComponent();
         }
-
-        // Alain à destruire
-        public virtual void MajEtatControl() {}
     }
 }

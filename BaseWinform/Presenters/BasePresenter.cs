@@ -1,8 +1,10 @@
-﻿using BaseWinform.Entites;
+using BaseWinform.Composantes;
+using BaseWinform.Entites;
 using BaseWinform.EventsArgs;
 using BaseWinform.Interfaces;
 using BaseWinform.Utilitaires;
 using DevExpress.Utils;
+using Zzz.App.Core;
 
 namespace BaseWinform.Presenters
 {
@@ -44,7 +46,7 @@ namespace BaseWinform.Presenters
         /// <summary>
         /// Liste des paramètres extrait de l'url du Presenter
         /// </summary>
-        public List<ParametrePresenterURL> Parametres { get; set; } = new List<ParametrePresenterURL>();
+        public List<ParametrePresenterURL> Parametres { get; set; } = [];
 
         public IChildPresenterDataShared ChildPresenterDataShared { get => this; }
 
@@ -53,9 +55,9 @@ namespace BaseWinform.Presenters
         /// Key: Le nom de la composante enfant
         /// value: Référence sur la composante enfant à l'aide de l'interface IChildPresenter
         /// </summary>
-        protected Dictionary<string, IChildPresenter> childPresenters = new ();
+        protected Dictionary<string, IChildPresenter> childPresenters = [];
 
-        private Dictionary<string, object> childPresenterDataShared = new ();
+        private readonly Dictionary<string, object> childPresenterDataShared = [];
 
         /// <summary>
         /// Représente le Presenter de base.
@@ -65,6 +67,9 @@ namespace BaseWinform.Presenters
         { 
             this.Composante = composante;
             ((IBaseComposante)this.Composante).InitComposante2 += this.InitPresenter;
+            ((IBaseComposante)this.Composante).InitChildComposante += this.InitChildPresenter;
+            ((IBaseComposante)this.Composante).FinaliseInitChildComposante += this.FinaliseInitChildComposante;
+            
 
             if (typeof(IInitObtenirPresenter).IsAssignableFrom(this.Composante.GetType()))
             {
@@ -93,28 +98,48 @@ namespace BaseWinform.Presenters
         /// <param name="e"></param>
         public virtual void InitPresenter(object? sender, EventArgs? e)
         {
+            Initialise = true;
+        }
+
+        public void InitChildPresenter(object? sender, EventArgs? e)
+        {
             // Transfert la demande aux Presenter enfant
             foreach (IChildPresenter item in childPresenters.Values)
             {
                 // Initialisation du Presenter enfant 
                 item.InitPresenter(sender, e);
             }
+        }
 
-            Initialise = true;
+        public void FinaliseInitChildComposante(object? sender, EventArgs? e)
+        {
+            // Transfert la demande aux Presenter enfant
+            foreach (IChildPresenter item in childPresenters.Values)
+            {
+                // Initialisation du Presenter enfant 
+                item.FinaliseInitChildComposante(sender, e);
+            }
         }
 
         public virtual void ReleasePresenter()
         {
-            Composante = default;
+            (Composante as BaseComposante)!.CleanupDirtyTracking();
 
             foreach (IChildPresenter child in childPresenters.Values)
             {
                 child.ReleasePresenter();
             }
             childPresenters.Clear();
+
+            Composante = default;
         }
 
-        public virtual void RestorePresenter() { }
+        public virtual void RestorePresenter(bool backToTheFuturActif) {
+            foreach (IChildPresenter child in childPresenters.Values)
+            {
+                child.RestorePresenter(backToTheFuturActif);
+            }
+        }
 
         /// <summary>
         /// Affiche un message suite à une action
@@ -123,6 +148,15 @@ namespace BaseWinform.Presenters
         public void AfficherMsg(WinformActionMessage msg)
         {
             transmettreWinformActionMessage?.Invoke(msg);
+        }
+
+        public void AfficherMsg(string msg, ConstantesNoyau.ActionMsgType msgType = ConstantesNoyau.ActionMsgType.success)
+        {
+            WinformActionMessage message = new(msg)
+            {
+                type = msgType
+            };
+            AfficherMsg(message);
         }
 
         public void AcceptChanges() => RemiseAZeroIsDirty();
@@ -155,8 +189,7 @@ namespace BaseWinform.Presenters
 
         public T? Obtenir<T>(string id)
         {
-            object? data = default;
-            childPresenterDataShared.TryGetValue(id, out data);
+            childPresenterDataShared.TryGetValue(id, out object? data);
             return data != null ? (T)data : default;
         }
 
@@ -186,32 +219,19 @@ namespace BaseWinform.Presenters
 
         public dynamic? ObtenirParametre<T>(string nomParametre)
         {
-            ParametrePresenterURL? param = Parametres.Find(x => x.Nom.ToUpper() == nomParametre.ToUpper());
+            ParametrePresenterURL? param = Parametres.Find(x => x.Nom.Equals(nomParametre, StringComparison.CurrentCultureIgnoreCase));
             dynamic? retour = null;
 
             if (param != null)
             {
-                switch (typeof(T).Name)
+                retour = typeof(T).Name switch
                 {
-                    case "Int64":
-                        retour = long.Parse(param?.Valeur ?? "");
-                        break;
-
-                    case "Double":
-                        retour = Double.Parse(param?.Valeur ?? "");
-                        break;
-
-                    case "String":
-                        retour = param?.Valeur ?? null;
-                        break;
-
-                    case "Boolean":
-                        retour = Boolean.Parse(param?.Valeur ?? "false");
-                        break;
-
-                    default:
-                        throw new NotImplementedException();
-                }
+                    "Int64" => long.Parse(param?.Valeur ?? ""),
+                    "Double" => Double.Parse(param?.Valeur ?? ""),
+                    "String" => param?.Valeur ?? null,
+                    "Boolean" => Boolean.Parse(param?.Valeur ?? "false"),
+                    _ => throw new NotImplementedException(),
+                };
             }
 
             return retour;
@@ -219,7 +239,7 @@ namespace BaseWinform.Presenters
 
         public IEnumerable<IChildPresenter> ObtenirChildPresenterIterateur()
         {
-            return childPresenters.Values.ToList<IChildPresenter>();
+            return [.. childPresenters.Values];
         }
 
         public void TransmettreCorrespondance(object sender, CorrespondanceEventArgs e)
@@ -228,6 +248,16 @@ namespace BaseWinform.Presenters
             envoyerCorrespondance?.Invoke(sender, e);
             envoyerCorrespondance += ((IChildPresenter)sender).RecevoirCorrespondance;
         }
+
+        public bool ChildPresenterIsDisty(object composante)
+        {
+            if (Composante == null) return false;
+
+            dynamic ctrl = Composante as dynamic;
+            return ctrl.ChildPresenterIsDisty(composante);
+        }
+
+        public IEnumerable<string> ObtenirListControlIsDirty() => ((dynamic)Composante!).ObtenirListControlIsDirty();
 
         /// <summary>
         /// Retour une composante enfant

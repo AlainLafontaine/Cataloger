@@ -9,5 +9,7 @@ namespace BaseWinform.Interfaces
     public interface IDirtyPresenter
     {
         bool IsDirty { get; set; }
+
+        IEnumerable<string> ObtenirListControlIsDirty();
     }
 }

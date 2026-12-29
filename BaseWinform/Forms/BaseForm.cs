@@ -1,4 +1,4 @@
-using BaseWinform.AccesAction;
+﻿using BaseWinform.AccesAction;
 using BaseWinform.Composantes;
 using BaseWinform.Entites;
 using BaseWinform.EventsArgs;
@@ -14,6 +14,7 @@ namespace BaseWinform.Forms
     public partial class BaseForm : XtraForm
     {
         protected NavigationService? navigationService = null;
+        protected DevExpressRestoreService? restaureService = null;
 
         private dynamic? presenter;
 
@@ -35,6 +36,7 @@ namespace BaseWinform.Forms
 
         public BaseForm(
             NavigationService navigationService,
+            DevExpressRestoreService restaureService,
             IsDesignModeService isDesignModeService
         ) : base()
         {
@@ -59,6 +61,7 @@ namespace BaseWinform.Forms
 
             // Affectation des services
             this.navigationService = navigationService;
+            this.restaureService = restaureService;
 
             // Initialisation du help pour l'affichage des messages
             messageEnAttente = new();
@@ -82,13 +85,9 @@ namespace BaseWinform.Forms
             Application.Idle += Application_Idle;
         }
 
-        public void LoadPresenter(dynamic presenter)
+        public virtual void LoadPresenter(dynamic presenter)
         {
             BaseComposante composante = (BaseComposante)presenter.Composante;
-
-            // Alain à supprimer Début
-            composante.InjectionDonneesNavigation(presenter.Parametres, presenter.TransfertData);
-            // Alain à supprimer Fin
 
             if (this.presenter != null)
             {
@@ -121,7 +120,7 @@ namespace BaseWinform.Forms
             FixeNavigationServiceToCtrl<INavigationCtrl>(this);
         }
 
-        public void RestorePresenter(dynamic presenter)
+        public virtual void RestorePresenter(dynamic presenter, bool backToTheFutur)
         {
             BaseComposante composante = (BaseComposante)presenter.Composante;
 
@@ -138,7 +137,12 @@ namespace BaseWinform.Forms
             RestoreComposante(composante);
             this.presenter = presenter;
             ((BasePresenter)this.presenter).transmettreWinformActionMessage += AfficherWinformActionMessage;
-            this.presenter.RestorePresenter();
+            foreach (IChildPresenter childPresenter in this.presenter.ObtenirChildPresenterIterateur())
+            {
+                ((IBasePresenter)this.presenter).envoyerCorrespondance += childPresenter.RecevoirCorrespondance;
+            }
+
+            this.presenter.RestorePresenter(backToTheFutur);
 
             composante.Dock = DockStyle.Fill;
             FixeNavigationServiceToCtrl<INavigationCtrl>(this);
@@ -191,6 +195,14 @@ namespace BaseWinform.Forms
 
         protected virtual void OnInitialized()
         {
+            // Restore si les données
+            string? id = restaureService?.MakeKey(this);
+
+            if (restaureService?.Contains(id ?? "Nom défini") ?? false)
+            {
+                restaureService!.RestoreFormState(this, id ?? "Nom défini");
+                restaureService.Remove(id ?? "Nom défini");
+            }
         }
 
         protected virtual void MajEtatControl()
@@ -228,6 +240,9 @@ namespace BaseWinform.Forms
 
         private void BaseForm_FormClosing(object sender, FormClosingEventArgs e)
         {
+            if (IsDesignMode() || restaureService is null) return;
+
+            restaureService!.SaveFormState(this, restaureService!.MakeKey(this));
         }
 
         /* Version avec AlertControl

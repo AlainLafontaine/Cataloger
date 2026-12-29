@@ -17,10 +17,12 @@ namespace BaseWinform.Interfaces
         bool Initialise { get; }
 
         void InitPresenter(object? sender, EventArgs? e);
-        
+
+        void FinaliseInitChildComposante(object? sender, EventArgs? e);
+
         void ReleasePresenter();
 
-        void RestorePresenter();
+        void RestorePresenter(bool backToTheFuturActif);
 
         void AfficherMsg(WinformActionMessage msg);
 

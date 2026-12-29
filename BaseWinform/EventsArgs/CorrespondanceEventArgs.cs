@@ -13,22 +13,29 @@ namespace BaseWinform.EventsArgs
     public class CorrespondanceEventArgs : EventArgs
     {
         private dynamic TypeCorrespondance { get; set; }
-        private dynamic Value { get; set; }
+        private dynamic Message { get; set; }
+        private dynamic? ValeurComplementaire { get; set; }  
+
 
         public CorrespondanceEventArgs(
             dynamic typeCorrespondance,
-            dynamic value
+            dynamic message,
+            dynamic? valeurComplementaire = null
         )
         {
-            this.TypeCorrespondance = typeCorrespondance;
-            this.Value = value;
+            TypeCorrespondance = typeCorrespondance;
+            Message = message;
+            ValeurComplementaire = valeurComplementaire;
         }
 
-        public bool TypeMessageEstType<T>() { return typeof(T) == GetTypeMessage(); }
+        public bool TypeCorrespondanceEstType<T>() { return typeof(T) == GetTypeCorrespondance(); }
 
-        public T GetTypeMessage<T>() { return this.TypeCorrespondance; }
-        public T GetValue<T>() { return this.Value; }
+        public T GetTypeCorrespondance<T>() { return this.TypeCorrespondance; }
+        
+        public T GetMessage<T>() { return this.Message; }
 
-        private Type? GetTypeMessage() => (TypeCorrespondance is null) ? null : ((object)TypeCorrespondance).GetType();
+        public T? GetValeurComplementaire<T>() { return this.ValeurComplementaire; }
+
+        private Type? GetTypeCorrespondance() => (TypeCorrespondance is null) ? null : ((object)TypeCorrespondance).GetType();
     }
 }

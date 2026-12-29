@@ -8,28 +8,38 @@ namespace BaseWinform.Controls
 {
     public partial class BtnNavigation : BtnSimpleBase, INavigationCtrl
     {
-        public NavigationService? NavigationService { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public NavigationService? NavigationService { 
+            get; 
+            set; 
+        }
 
-        [Category("Navigation")]
+        [Category("BaseWinform")]
         [Description("Demande au parent l'url pour la navigation.")]
         public event EventHandler<WinformURLEventArgs>? ObtenirWinformURL;
 
-        [Category("Data")]
+        [Category("BaseWinform")]
         [Description("Se déclenche pour demander si on doit récupérer une valeur pour le destinataire.")]
         public event EventHandler<TransfertDataEventArgs>? transfertData;
 
         [Browsable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        [Category("Navigation")]
+        [Category("BaseWinform")]
         [Description("URL")]
         [AllowNull]
         public string URL { get; set; }
 
         [Browsable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        [Category("Navigation")]
+        [Category("BaseWinform")]
         [Description("PermetPrecedent")]
         public bool PermetPrecedent { get; set; }
+
+        [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [Category("BaseWinform")]
+        [Description("IgnoreGuardSiDirty")]
+        public bool IgnoreGuardSiDirty { get; set; }
 
         public BtnNavigation()
             : base()
@@ -44,12 +54,14 @@ namespace BaseWinform.Controls
             var args2 = new ObternirDataAEnvoye();
 
             ObtenirWinformURL?.Invoke(this, args1);
+            if (args1.Annuler) return;
             transfertData?.Invoke(this, args2);
 
             NavigationService?.Naviguer(
                 (args1.WinformURL == string.Empty) ? URL : args1.WinformURL, 
                 args2.Obtenir(),
-                PermetPrecedent
+                PermetPrecedent,
+                IgnoreGuardSiDirty
             );
         }
     }

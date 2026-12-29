@@ -1,4 +1,5 @@
-﻿using BaseWinform.EventsArgs;
+using BaseWinform.Composantes;
+using BaseWinform.EventsArgs;
 using BaseWinform.Utilitaires;
 using DevExpress.Utils.Extensions;
 using DevExpress.XtraEditors;
@@ -14,21 +15,19 @@ namespace BaseWinform.Controls
 
     public partial class IterateurDataCtrl : BaseCtrl
     {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int SelectedIndex { 
             get => selectedIndex;
             set
             {
-                if (selectedIndex != value)
-                {
-                    MajIndexCourant(AccesItem.DirectItem, value);
-                }
+                if (selectedIndex != value) MajIndexCourant(AccesItem.DirectItem, value);
             }
         }
 
         private TypeAccesDirectItem typeAccesDirectItem;
 
         // ----- Déclaration pour le support de Items
-        private readonly BindingList<IterateurItem> items = new ();
+        private readonly BindingList<IterateurItem> items = new();
         private int selectedIndex = -1;
 
         // ----- Les propriétés du contrôle 
@@ -64,6 +63,12 @@ namespace BaseWinform.Controls
         }
         public int Count { get => items.Count; }
 
+        public IEnumerable<T> GetItems<T>()
+        {
+            return items.Select(i => i.item).OfType<T>();
+        }
+
+
         // ----- Événements -----
 
         [Category("BaseWinform")]
@@ -74,6 +79,7 @@ namespace BaseWinform.Controls
         [Description("Notifie le parent avant le changement de la sélectionne.")]
         public event EventHandler<EventsArgs.BeforeItemSelectionChangedEventArgs>? BeforeSelectedItemChanged;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int NbrPuce { get; set; } = 5;
 
         private enum AccesItem
@@ -142,18 +148,98 @@ namespace BaseWinform.Controls
             return items.Count;
         }
 
-        public T ObtenirItem<T>(int index) { return (T)items[selectedIndex].item;  }
+        public int Remove<T>(T item)
+        {
+            int index = 0;
 
-        private void btnPremier_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Premier); }
-        private void btnPrecedent_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Precedent); }
-        private void btnSuivant_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Suivant); }
-        private void btnDernier_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Dernier); }
+            foreach(IterateurItem iterateurItem in items)
+            {
+                if (iterateurItem.Equals(item))
+                {
+                    break;
+                }
+                index++;
+            }
+
+            if (index == items.Count)
+            {
+                throw new Exception("item n'est pas dans la collection");
+            }
+
+            return Remove(index);
+        }
+
+        public int Remove(int index)
+        {
+            if (index >= items.Count) throw new ArgumentOutOfRangeException("index");
+
+            IterateurItem iterateurItem = (IterateurItem)items[index];
+            items.RemoveAt(index);
+
+            if (index <= items.Count)
+            {
+                if (items.Count == 0)
+                {
+                    selectedIndex = -1;
+                }
+                else if (items.Count == index)
+                {
+                    selectedIndex -= 1;
+                }
+            }
+
+            if (items.Count != 0)
+            {
+                lblItemCourant.Text = $"Item {selectedIndex + 1} / {items.Count}";
+            }
+            else
+            {
+                lblItemCourant.Text = "Aucun résultat";
+            }
+
+            if (typeAccesDirectItem == TypeAccesDirectItem.Liste)
+            {
+                ComboBoxEdit cboxDescription = (ComboBoxEdit)accesDirectDataCtrl.Controls[0];
+
+                if (iterateurItem.description != null)
+                {
+                    cboxDescription.Properties.Items.Remove(iterateurItem.description);
+                }
+                else
+                {
+                    cboxDescription.Properties.Items.Remove(iterateurItem.item);
+                }
+
+                if (selectedIndex != -1)
+                {
+                    cboxDescription.SelectedIndexChanged -= cboxDescription_SelectedIndexChanged;
+                    cboxDescription.SelectedIndex = selectedIndex;
+                    cboxDescription.SelectedIndexChanged += cboxDescription_SelectedIndexChanged;
+
+                    if (!MajIndexCourant(AccesItem.DirectItem, SelectedIndex))
+                    {
+                        cboxDescription.SelectedIndex = selectedIndex;
+                    }
+                }
+            }
+
+            Refresh();
+
+            return selectedIndex;
+        }
+
+        public T ObtenirItem<T>(int index) { return (T)items[selectedIndex].item; }
+
+        private void BtnPremier_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Premier); }
+        private void BtnPrecedent_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Precedent); }
+        private void BtnSuivant_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Suivant); }
+        private void BtnDernier_Click(object sender, EventArgs e) { MajIndexCourant(AccesItem.Dernier); }
 
         private bool MajIndexCourant(AccesItem accessItem, int? indexItemSelected = null)
         {
             if (items.Count == 0) return false;
 
-            int indexAvenir = selectedIndex;
+            int indexAvenir;
             
             switch (accessItem)
             {
@@ -162,15 +248,15 @@ namespace BaseWinform.Controls
                     break;
 
                 case AccesItem.Precedent:
-                    indexAvenir--;
+                    indexAvenir = selectedIndex - 1;
                     break;
 
                 case AccesItem.Suivant:
-                    indexAvenir++;
+                    indexAvenir = selectedIndex + 1;
                     break;
 
                 case AccesItem.Dernier:
-                    indexAvenir = items.Count() - 1;
+                    indexAvenir = items.Count - 1;
                     break;
 
                 case AccesItem.DirectItem:
@@ -200,7 +286,7 @@ namespace BaseWinform.Controls
             Enabled = backup;
 
             // Affiche l'indexe
-            if (items.Count() != 0)
+            if (items.Count != 0)
             {
                 lblItemCourant.Text = $"Item {selectedIndex + 1} / {items.Count}";
             }
@@ -211,16 +297,16 @@ namespace BaseWinform.Controls
 
             switch (typeAccesDirectItem)
             {
-            case TypeAccesDirectItem.Puce:
+                case TypeAccesDirectItem.Puce:
                 {
-                    if (items.Count() > NbrPuce)
+                    if (items.Count > NbrPuce)
                     {
                         // Afficher les valeurs dans les puces
                         int borneInf = selectedIndex - NbrPuce / 2;
                         int borneSup = borneInf + NbrPuce;
 
                         if (borneInf < 1) { borneInf = 1; }
-                        if (borneSup >= items.Count()) { borneInf = items.Count() + 1 - NbrPuce; }
+                        if (borneSup >= items.Count) { borneInf = items.Count + 1 - NbrPuce; }
 
                         int id = borneInf;
                         foreach (LabelControl puceCtrl in accesDirectDataCtrl.Controls)
@@ -237,7 +323,7 @@ namespace BaseWinform.Controls
                     }
                     else
                     {
-                        int nbrItem = items.Count();
+                        int nbrItem = items.Count;
                         int borneInf = (int)(Math.Floor(NbrPuce / 2.0 + 0.5) - Math.Floor(nbrItem / 2.0) + ((NbrPuce % 2 == 0 && nbrItem % 2 == 0) ? 1 : 0));
                         int borneSup = (borneInf - 1) + nbrItem;
 
@@ -330,6 +416,8 @@ namespace BaseWinform.Controls
             cboxDescription.SelectedIndexChanged += cboxDescription_SelectedIndexChanged;
 
             accesDirectDataCtrl.AddControl(cboxDescription);
+
+            BaseEditIgnoreIsDirtyHelper.SetIgnoreIsDirty(cboxDescription.Name);
         }
 
         private void cboxDescription_SelectedIndexChanged(object? sender, EventArgs? e)

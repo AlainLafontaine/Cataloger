@@ -9,5 +9,11 @@ namespace BaseWinform.Utilitaires
             string json = JsonSerializer.Serialize(source);
             return JsonSerializer.Deserialize<List<T>>(json)!;
         }
+
+        public static T DeepCopie<T>(T source)
+        {
+            string json = JsonSerializer.Serialize(source);
+            return JsonSerializer.Deserialize<T>(json)!;
+        }
     }
 }

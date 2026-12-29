@@ -1,4 +1,4 @@
-﻿namespace Ima.Windows.UserControls
+namespace BaseWinform.Controls
 {
     partial class AideResolutionErreur
     {
@@ -114,7 +114,6 @@
         private DevExpress.XtraEditors.LabelControl lblValeurNbErreur;
         private DevExpress.XtraEditors.LabelControl lblMessage;
         private DevExpress.XtraEditors.LabelControl lblValeurMessage;
-        private BaseWinform.Controls.IterateurDataCtrl iterateurDataCtrl1;
         private BaseWinform.Controls.IterateurDataCtrl iterateurDataCtrl;
     }
 }

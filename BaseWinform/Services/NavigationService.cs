@@ -1,12 +1,10 @@
-﻿using AngleSharp.Dom;
-using BaseWinform.AccesAction;
+﻿using BaseWinform.AccesAction;
 using BaseWinform.Attributes;
 using BaseWinform.Entites;
 using BaseWinform.Forms;
 using BaseWinform.Interfaces;
 using BaseWinform.Utilitaires;
 using System.Reflection;
-using System.Linq;
 using System.Text.RegularExpressions;
 using Zzz.App.Core.IoC;
 using Zzz.App.Core.Types;
@@ -44,10 +42,8 @@ namespace BaseWinform.Services
         private IFactory factory;
         private BaseForm? mainForm;
         private dynamic? currentPresenter;
-        private string currentPresenterURL = String.Empty;
-        
-        private List<string> presenterPrecedents = new List<string>();
-        private List<dynamic> presenterPrecedents2 = new();
+        private dynamic? backToTheFuturPresenter = null;
+        private List<dynamic> presenterPrecedents = new();
 
         /// <summary>
         /// Constructeur du service de navigation par url
@@ -152,14 +148,11 @@ namespace BaseWinform.Services
         /// </summary>
         public void RemetAZeroPresenterPrecedents()
         {
-            presenterPrecedents.Clear();
-
-            foreach (dynamic presenter in presenterPrecedents2)
+            foreach (dynamic presenter in presenterPrecedents)
             {
                 ReleasePresenter(presenter);
             }
-
-            presenterPrecedents2.Clear();
+            presenterPrecedents.Clear();
         }
 
         /// <summary>
@@ -173,11 +166,6 @@ namespace BaseWinform.Services
         {
             // Création du Presenter de démarrage
             currentPresenter = CreerPresenter(presenterURL, null, false);
-
-            if (currentPresenter != null)
-            {
-                currentPresenterURL = presenterURL;
-            }
             mainForm!.LoadPresenter(currentPresenter);
         }
 
@@ -198,12 +186,14 @@ namespace BaseWinform.Services
         /// true: on permet sinon pas de retour au Presenter précédent
         /// </param>
         public void Naviguer(
-            string presenterURL, 
-            ITransfertData? data = null, 
-            bool permetPrecedent = false
+            string presenterURL,
+            ITransfertData? data = null,
+            bool permetPrecedent = false,
+            bool ignoreGuardSiDirty = false
         )
         {
-            if (GuardSiDirty(currentPresenter)) return;
+            if (ignoreGuardSiDirty == false && GuardSiDirty(currentPresenter)) 
+                return;
 
             // Création du Presenter
             dynamic? presenter = CreerPresenter(presenterURL, data, false);
@@ -212,18 +202,21 @@ namespace BaseWinform.Services
             {
                 if (permetPrecedent)
                 {
-                    // Alain à supprimer
-                    currentPresenterURL = presenterURL;
-                    presenterPrecedents.Add(currentPresenterURL);
-                    // Alain à supprimer fin
-
-                    presenterPrecedents2.Add(currentPresenter);
+                    presenterPrecedents.Add(currentPresenter);
                 }
                 else
                 {
-                    ReleasePresenter(currentPresenter);
-                    foreach (var p in presenterPrecedents2.Reverse<dynamic>()) { ReleasePresenter(p); }
-                    presenterPrecedents2.Clear();
+                    if (backToTheFuturPresenter != null)
+                    { 
+                        backToTheFuturPresenter = null;
+                    }
+                    else
+                    {
+                        ReleasePresenter(currentPresenter);
+                    }
+
+                    foreach (var p in presenterPrecedents.Reverse<dynamic>()) { ReleasePresenter(p); }
+                    presenterPrecedents.Clear();
                 }
 
                 currentPresenter = presenter;
@@ -237,23 +230,102 @@ namespace BaseWinform.Services
         /// <param name="data">
         ///  Référence sur un objet à transmettre au Presenter précédent.
         /// </param>
-        public void Precedent(ITransfertData? data)
+        public void Precedent(
+            ITransfertData? data, 
+            bool ignoreGuardSiDirty = false
+        )
         {
             // Vérifie si des données doit-être sauvegarder
-            if (GuardSiDirty(currentPresenter)) return;
+            if (ignoreGuardSiDirty == false && GuardSiDirty(currentPresenter)) return;
 
-            // Chargement du presenter et de la composante associée
-            dynamic? presenter = presenterPrecedents2[^1];
-            
-            presenterPrecedents.RemoveAt(presenterPrecedents.Count - 1);
-            presenterPrecedents2.RemoveAt(presenterPrecedents2.Count - 1);
+            bool backToTheFutur = backToTheFuturPresenter != null;
+            dynamic? presenter = null;
 
-            ReleasePresenter(currentPresenter);
-            presenter.InjectionRetourDonneesNavigationPrecedente(data);
-            currentPresenter = presenter;
-            mainForm!.RestorePresenter(presenter);
+            if (backToTheFutur)
+            {
+                presenter = backToTheFuturPresenter;
+                backToTheFuturPresenter = null;
+            }
+            else
+            {
+                // Chargement du presenter et de la composante associée
+                presenter = presenterPrecedents[^1];
+                presenterPrecedents.RemoveAt(presenterPrecedents.Count - 1);
+
+                ReleasePresenter(currentPresenter);
+                presenter.InjectionRetourDonneesNavigationPrecedente(data);
+            }
+
+            currentPresenter = presenter!;
+            mainForm!.RestorePresenter(presenter, backToTheFutur);
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="typeComposante"></param>
+        public void BackToTheFutur(Type typeComposante)
+        {
+            dynamic? presenter = null;
+
+            // Rechecher la composante destinataire dans la liste des précedents
+            for (int index = 1; index < presenterPrecedents.Count; index++)
+            {
+                if (presenterPrecedents[^index].GetType() == typeComposante)
+                {
+                    presenter = presenterPrecedents[^index];
+                    break;
+                }
+            }
+
+            if (presenter != null)
+            {
+                backToTheFuturPresenter = currentPresenter;
+                currentPresenter = presenter;
+                mainForm!.RestorePresenter(presenter, true);
+            }
+            else
+            {
+                throw new InvalidOperationException($"La liste des presenterPrecedents2 ne contient par une composante de type {typeComposante.Name}");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="typeComposante"></param>
+        /// <exception cref="InvalidOperationException"></exception>
+        public void BackTo(Type typeComposante)
+        {
+            dynamic? presenter = null;
+
+            // Rechecher la composante destinataire dans la liste des précedents
+            for (int index = presenterPrecedents.Count - 1; index >= 0; index--)
+            {
+                presenter = presenterPrecedents[^1];
+                presenterPrecedents.RemoveAt(presenterPrecedents.Count - 1);
+
+                if (presenter.GetType() != typeComposante) presenter = null; else break;
+            }
+
+            if (presenter != null)
+            {
+                currentPresenter = presenter;
+                mainForm!.RestorePresenter(presenter, false);
+            }
+            else
+            {
+                throw new InvalidOperationException($"La liste des presenterPrecedents2 ne contient par une composante de type {typeComposante.Name}");
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="presenterURL"></param>
+        /// <param name="data"></param>
+        /// <param name="restaureFormState"></param>
+        /// <returns></returns>
         private dynamic? CreerPresenter(
             string presenterURL,
             ITransfertData? data,
@@ -268,16 +340,14 @@ namespace BaseWinform.Services
             if (RechercherPresenter(PresenterURLVersWinform, presenterURL, out type, out parametres))
             {
                 presenter = factory!.Create(type);
-
-                if (presenter != null)
+                if (presenter is not null)
                 {
-                    presenter.InjectionDonneesNavigation(parametres, data);
+                    presenter!.InjectionDonneesNavigation(parametres, data);
                     presenter.Url = presenterURL;
                 }
                 else
-                {
-                    // Alain To do   Problème - un exception
-
+                { 
+                    throw new NullReferenceException(nameof(presenter)); 
                 }
             }
 
@@ -377,6 +447,8 @@ namespace BaseWinform.Services
                 {
                     return true;
                 }
+
+
             }
             return false;
         }

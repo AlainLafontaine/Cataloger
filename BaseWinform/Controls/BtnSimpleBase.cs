@@ -35,7 +35,7 @@ namespace BaseWinform.Controls
 
         [Browsable(true)]
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
-        [Category("Design")]
+        [Category("BaseWinform")]
         [Description("Type du bouton (style Bootstrap)")]
         public TypeBtnKind TypeBtn
         {

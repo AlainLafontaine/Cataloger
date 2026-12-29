@@ -7,15 +7,22 @@ namespace BaseWinform.Controls
 {
     public partial class BtnPrecedent : BtnSimpleBase, INavigationCtrl
     {
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public NavigationService? NavigationService { get; set; }
 
-        [Category("Navigation")]
+        [Category("BaseWinform")]
         [Description("Se déclenche pour demander si la navigation vers la page précédente est permise.")]
         public event EventHandler<AutoriserPrecedentEventArgs>? AutorisePrecedent;
 
-        [Category("Data")]
-        [Description("Se déclenche pour demander si on doit récupérer une valeur pour le desti.")]
+        [Category("BaseWinform")]
+        [Description("Se déclenche pour demander si on doit récupérer une valeur pour le destinataire.")]
         public event EventHandler<TransfertDataEventArgs>? TransfertData;
+
+        [Browsable(true)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Visible)]
+        [Category("BaseWinform")]
+        [Description("IgnoreGuardSiDirty")]
+        public bool IgnoreGuardSiDirty { get; set; }
 
         public BtnPrecedent()
         {
@@ -29,13 +36,12 @@ namespace BaseWinform.Controls
             var args = new AutoriserPrecedentEventArgs();
 
             AutorisePrecedent?.Invoke(this, args);
-
             if (args.EstPermis)
             {
                 var argsValeur = new ObternirDataARetourne();
 
                 TransfertData?.Invoke(this, argsValeur);
-                this.NavigationService!.Precedent(argsValeur.Obtenir());
+                this.NavigationService!.Precedent(argsValeur.Obtenir(), IgnoreGuardSiDirty);
             }
         }
     }

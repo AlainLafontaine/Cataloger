@@ -1,14 +1,18 @@
 ﻿using BaseWinform.Entites;
 using BaseWinform.Interfaces;
 using BaseWinform.Utilitaires;
+using DevExpress.Utils.Extensions;
 using System.IO;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.Loader;
+using System.Text;
 using System.Text.RegularExpressions;
 using Zzz.App.Core;
 using Zzz.App.Core.Actions;
 using Zzz.App.Core.Actions.Http;
+using Zzz.App.Core.Entites;
+using Zzz.App.Core.Extensions;
 using Zzz.App.Core.IoC;
 using Zzz.App.Core.Types;
 using static BaseWinform.AccesAction.PresenterDirectAccessAction;
@@ -26,9 +30,10 @@ namespace BaseWinform.AccesAction
     /// </summary>
     public class PresenterDirectAccessAction : IWinformPresenter
     {
-        public static Dictionary<string, List<RequeteToAction>> ActionURLToActionItem = new();
         public static Action<WinformActionMessage>? transmettreWinformActionMessage = null;
         public static IFactory? factory = null;
+
+        private static Dictionary<string, List<RequeteToAction>> ActionURLToActionItem = [];
 
         public PresenterDirectAccessAction() 
         { 
@@ -39,7 +44,7 @@ namespace BaseWinform.AccesAction
             Action<string, TypeRequete, Type> typeRequeteLieItemAction = (url, typeRequete, item) => {
                 if (!ActionURLToActionItem.TryGetValue(url.ToLower(), out List<RequeteToAction>? list))
                 {
-                    list = new();
+                    list = [];
                     ActionURLToActionItem.Add(url.ToLower(), list);
                 }
 
@@ -111,9 +116,16 @@ namespace BaseWinform.AccesAction
 
                 if (rep.EstSucces)
                 {
-                    if (Succes?.Invoke() ?? false || Echec == null && afficheMsg)
+                    if ((Succes?.Invoke() ?? true) && afficheMsg)
                     {
                         AfficherMsg("Supprimer avec succès");
+                    }
+                }
+                else
+                {
+                    if ((Echec?.Invoke(rep) ?? true) && afficheMsg)
+                    {
+                        AfficherErreur(rep.Messages);
                     }
                 }
             }
@@ -145,9 +157,12 @@ namespace BaseWinform.AccesAction
                     dto = ObtenirDto<T>(rep);
                     Succes?.Invoke(dto);
                 }
-                else 
-                { 
-                
+                else
+                {
+                    if (Echec?.Invoke(rep) ?? true)
+                    {
+                        AfficherErreur(rep.Messages);
+                    }
                 }
             }
         }
@@ -169,13 +184,8 @@ namespace BaseWinform.AccesAction
                 Reponse reponse = new();
                 reponse.AddMsg("URL est invalide, pas de end-point");
 
-                if (Echec?.Invoke(reponse) ?? false || Echec == null && afficheMsg)
+                if (afficheMsg && (Echec?.Invoke(reponse) ?? false || Echec == null))
                 {
-                    WinformActionMessage msg = new("URL est invalide, pas de end-point")
-                    {
-                        type = ConstantesNoyau.ActionMsgType.success
-                    };
-
                     AfficherMsg("URL est invalide, pas de end-point", ConstantesNoyau.ActionMsgType.danger);
                 }
             }
@@ -188,9 +198,16 @@ namespace BaseWinform.AccesAction
                 if (rep.EstSucces)
                 {
                     dto = ObtenirDto<T>(rep);
-                    if (Succes?.Invoke(dto) ?? false || Echec == null && afficheMsg)
+                    if ((Succes?.Invoke(dto) ?? true) && afficheMsg)
                     {
                         AfficherMsg("Enregistré avec succès");
+                    }
+                }
+                else
+                {
+                    if ((Echec?.Invoke(rep) ?? true) && afficheMsg)
+                    {
+                        AfficherErreur(rep.Messages);
                     }
                 }
             }
@@ -213,11 +230,6 @@ namespace BaseWinform.AccesAction
 
                 if (Echec?.Invoke(reponse) ?? false || Echec == null && afficheMsg)
                 {
-                    WinformActionMessage msg = new("URL est invalide, pas de end-point")
-                    {
-                        type = ConstantesNoyau.ActionMsgType.success
-                    };
-
                     AfficherMsg("URL est invalide, pas de end-point", ConstantesNoyau.ActionMsgType.danger);
                 }
             }
@@ -229,9 +241,16 @@ namespace BaseWinform.AccesAction
 
                 if (rep.EstSucces)
                 {
-                    if (Succes?.Invoke() ?? false || Echec == null && afficheMsg)
+                    if ((Succes?.Invoke() ?? true) && afficheMsg)
                     {
                         AfficherMsg("Enregistré avec succès");
+                    }
+                } 
+                else
+                {
+                    if ((Echec?.Invoke(rep) ?? true) && afficheMsg)
+                    {
+                        if (afficheMsg) AfficherErreur(rep.Messages);
                     }
                 }
             }
@@ -268,9 +287,16 @@ namespace BaseWinform.AccesAction
                 if (rep.EstSucces)
                 {
                     dto = ObtenirDto<T>(rep);
-                    if (Succes?.Invoke(dto) ?? false || Echec == null && afficheMsg)
+                    if ((Succes?.Invoke(dto) ?? true) && afficheMsg)
                     {
                         AfficherMsg("Enregistré avec succès");
+                    }
+                }
+                else
+                {
+                    if ((Echec?.Invoke(rep) ?? true) && afficheMsg)
+                    {
+                        AfficherErreur(rep.Messages);
                     }
                 }
             }
@@ -304,9 +330,16 @@ namespace BaseWinform.AccesAction
 
                 if (rep.EstSucces)
                 {
-                    if (Succes?.Invoke() ?? false || Echec == null && afficheMsg)
+                    if ((Succes?.Invoke() ?? true) && afficheMsg)
                     {
                         AfficherMsg("Enregistré avec succès");
+                    }
+                }
+                else
+                {
+                    if ((Echec?.Invoke(rep) ?? true) && afficheMsg)
+                    {
+                        AfficherErreur(rep.Messages);
                     }
                 }
             }
@@ -314,7 +347,7 @@ namespace BaseWinform.AccesAction
 
         protected dynamic? ConstruireBodies(params Expression<Func<dynamic?>>[] expressions)
         {
-            List<(string, dynamic)> retour = new();
+            List<(string, dynamic)> retour = [];
 
             foreach (var expression in expressions)
             {
@@ -336,15 +369,14 @@ namespace BaseWinform.AccesAction
             return retour.Count > 0 ? retour : null;
         }
 
-
         private ItemTypeLieParam? ObtenirItem(string URL, TypeRequete typeRequete)
         {
             // Recherche le contrôle a instancier selon url passé en paramètre
             string[] subURLs = URL.Split('/');
             string keyTrouvee = "";
-            List<ParametrePresenterURL> parametres = new();
+            List<ParametrePresenterURL> parametres = [];
 
-            foreach (string key in ActionURLToActionItem!.Keys)
+            foreach (var (key, values) in ActionURLToActionItem!)
             {
                 string[] subKeys = key.Split("/");
 
@@ -379,7 +411,8 @@ namespace BaseWinform.AccesAction
 
                     if (keyTrouvee == key)
                     {
-                        break;
+                        if (values.Find(x => x.TypeRequete == typeRequete) != null)
+                            break;
                     }
                     else
                     {
@@ -495,8 +528,6 @@ namespace BaseWinform.AccesAction
             if (fields.Length == 1)
             {
                 FieldInfo field = fields[0];
-                string name = Regex.Match(field.Name, @"(?<=<)[^>]+(?=>)").Groups[0].Value;
-
                 var prop = typeDeRequete.GetProperty(
                     Regex.Match(field.Name, @"(?<=<)[^>]+(?=>)").Groups[0].Value,
                     BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic
@@ -508,8 +539,22 @@ namespace BaseWinform.AccesAction
             throw new NotImplementedException($"Plus de deux propriétés dans la réponse - avisez Architect logiciel");
         }
 
+        private void AfficherErreur(List<ActionMessage> messages)
+        {
+            StringBuilder msg = new();
+
+            foreach (ActionMessage m in messages)
+            {
+                msg.AppendLine(m.msg);
+            }
+
+            AfficherMsg(msg.ToString(), ConstantesNoyau.ActionMsgType.danger);
+        }
+
         public dynamic Convertir(string valeur, string type)
         {
+            if (valeur.IsNullOrEmpty()) valeur = "0";
+
             return type == "System.Int64" ? long.Parse(valeur) :
                    type == "System.Int32" ? int.Parse(valeur) : 
                    type == "System.Double" ? double.Parse(valeur) : valeur;
