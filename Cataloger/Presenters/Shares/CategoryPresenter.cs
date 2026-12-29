@@ -1,6 +1,6 @@
 using BaseWinform.Attributes;
+using Cataloger.Composants.InterfacesViews;
 using Cataloger.Presenters.Bases;
-using Cataloger.Views;
 
 namespace Cataloger.Presenters.Shares
 {

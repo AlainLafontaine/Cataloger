@@ -1,11 +1,6 @@
-﻿using BaseWinform.Attributes;
+using BaseWinform.Attributes;
+using Cataloger.Composants.InterfacesViews;
 using Cataloger.Presenters.Bases;
-using Cataloger.Views;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Cataloger.Presenters.Tests
 {

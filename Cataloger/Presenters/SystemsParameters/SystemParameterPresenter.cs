@@ -1,8 +1,8 @@
 using BaseWinform.Attributes;
 using Cataloger.Communs;
+using Cataloger.Composants.InterfacesViews;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
 using Cataloger.Presenters.Bases;
-using Cataloger.Views;
 using DevExpress.LookAndFeel;
 
 

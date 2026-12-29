@@ -1,15 +1,13 @@
 using BaseWinform.Composantes;
-using BaseWinform.Forms;
 using BaseWinform.Interfaces;
 using BaseWinform.Services;
 using Cataloger.Business.ParametresSystemes;
-using Cataloger.Composantes;
+using Cataloger.Composants.Bases;
+using Cataloger.Composants.InterfacesViews;
 using Cataloger.DataAccess;
 using Cataloger.DataAccess.Sqlite.Repositories;
 using Cataloger.Presenters.Bases;
-using Cataloger.Views;
 using Microsoft.Extensions.DependencyInjection;
-using Zzz.App.Core.Configuration;
 using Zzz.App.Core.Donnees;
 using Zzz.App.Core.Extensions;
 using Zzz.App.Core.Types;
@@ -26,7 +24,7 @@ namespace Cataloger
         protected override void ConfigureServicesApp(IServiceCollection services)
         {
             services.AddSingleton<NavigationService>();
-            services.AddSingleton<DevExpressRestaureService>();
+            services.AddSingleton<BaseWinform.Services.DevExpressRestoreService>();
             services.AddTransient<IsDesignModeService>();
 
             this.AddCatalogerComposates(services);
@@ -60,9 +58,9 @@ namespace Cataloger
 
         private void AddCatalogerComposates(IServiceCollection serviceCollection)
         {
-            Type typeImaComposante = typeof(CatalogerComposante);
+            Type typeCatalogerView = typeof(CatalogerView);
 
-            foreach (Type item in TypeGetter.GetClassTypesByBaseType(typeImaComposante, this.GetType().Assembly))
+            foreach (Type item in TypeGetter.GetClassTypesByBaseType(typeCatalogerView, this.GetType().Assembly))
             {
                 var baseInterfaces = item.BaseType?.GetInterfaces() ?? Array.Empty<Type>();
                 Type[] presenterInterface = item.GetInterfaces()
@@ -124,7 +122,6 @@ namespace Cataloger
             Type imaChildPresenter = type.GetBaseClassesAndInterfaces().ToList().Find(type => type.Name == typeof(CatalogerChildPresenter<>).Name)!;
 
             return imaChildPresenter.GetGenericArguments()[0];
-
         }
     }
 }

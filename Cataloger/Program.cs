@@ -1,9 +1,6 @@
 using BaseWinform.AccesAction;
-using BaseWinform.Interfaces;
-using BaseWinform.Presenters;
 using BaseWinform.Services;
-using BaseWinform.Utilitaires;
-using Cataloger.Composantes;
+using Cataloger.Composants.Bases;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
 using Cataloger.Presenters;
 using Cataloger.Presenters.Bases;
@@ -43,13 +40,15 @@ namespace Cataloger
             // Résolution des composante via DI
             var factory = host.Services.GetRequiredService<IFactory>();
             var navigationService = host.Services.GetRequiredService<NavigationService>();
+            var restaureService = host.Services.GetRequiredService<DevExpressRestoreService>();
             var sysParamService = host.Services.GetRequiredService<SystemParameterService>();
+
 
             PresenterDirectAccessAction.Init("Cataloger.Business.dll");
             PresenterDirectAccessAction.factory = factory;
 
             // Pour le support création vis DI des presenter
-            CatalogerChildComposante.Factory = factory;
+            CatalogerChildView.Factory = factory;
 
             // Appliquer le skin DevExpress
             SystemParameterDto? skinStyle = sysParamService!.GetSystemParameter("Skin style", "Actif");
@@ -75,12 +74,13 @@ namespace Cataloger
                 navigationService,
                 config,
                 sysParamService,
+                restaureService,
                 isDesignModeService
             );
             //Type type = typeof(CatalogerComposante);
 
             // Initialisation des référence pour DI
-            navigationService?.Init(mainForm, typeof(CatalogerPresenter<>), [typeof(CatalogerComposante).Assembly]);
+            navigationService?.Init(mainForm, typeof(CatalogerPresenter<>), [typeof(CatalogerView).Assembly]);
 
             // Chargement de la première composante
             navigationService!.ShowPremierePage(config[modeTest ? "App:Demarrer:PresenterTest" : "App:Demarrer:Presenter"]);
