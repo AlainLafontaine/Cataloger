@@ -1,15 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>Zzz.App.Core.AccesDonnees.SqLite.Sql</AssemblyName>
     <RootNamespace>Zzz.App.Core.AccesDonnees.SqLite.Sql</RootNamespace>
     <IsPackable>true</IsPackable>
+    <Platforms>x64</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.9" />
-    <PackageReference Include="Zzz.App.Core.AccesDonnees.Sql" Version="8.0.1.8" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Zzz.App.Core.AccesDonnees.Sql" Version="10.0.1.7" />
   </ItemGroup>
 
 </Project>

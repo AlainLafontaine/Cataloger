@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Zzz.App.Core.AccesDonnees.Sql;
+using Zzz.App.Core.Threading;
 
 namespace Zzz.App.Core.AccesDonnees.Sqlite.Sql
 {
@@ -13,8 +14,8 @@ namespace Zzz.App.Core.AccesDonnees.Sqlite.Sql
         /// Constructeur
         /// </summary>
         /// <param name="connexion"></param>
-        public RepositorySqliteLectureSeuleBase(ConnexionSqlite connexion, IDbObjectProvider dbObjectProvider, ISqlProvider sqlProvider)
-            : base(connexion, dbObjectProvider, sqlProvider)
+        public RepositorySqliteLectureSeuleBase(ConnexionSqlite connexion, IDbObjectProvider dbObjectProvider, ISqlProvider sqlProvider, ICancellationTokenProvider cancellationTokenProvider)
+            : base(connexion, dbObjectProvider, sqlProvider, cancellationTokenProvider)
         {
         }
 
@@ -28,8 +29,8 @@ namespace Zzz.App.Core.AccesDonnees.Sqlite.Sql
         /// Constructeur
         /// </summary>
         /// <param name="connexion"></param>
-        public RepositorySqliteLectureSeuleBase(ConnexionSqlite connexion, IDbObjectProvider dbObjectProvider, ISqlProvider sqlProvider)
-            : base(connexion, dbObjectProvider, sqlProvider)
+        public RepositorySqliteLectureSeuleBase(ConnexionSqlite connexion, IDbObjectProvider dbObjectProvider, ISqlProvider sqlProvider, ICancellationTokenProvider cancellationTokenProvider)
+            : base(connexion, dbObjectProvider, sqlProvider, cancellationTokenProvider)
         {
         }
     }
