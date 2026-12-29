@@ -1,9 +1,9 @@
-using Cataloger.Composantes;
-using Cataloger.Views;
+using Cataloger.Composants.Bases;
+using Cataloger.Composants.InterfacesViews;
 
 namespace Cataloger.Composants
 {
-    public partial class LibraryMngr : CatalogerComposante, ILibraryMngrView
+    public partial class LibraryMngr : CatalogerView, ILibraryMngrView
     {
         public LibraryMngr()
         {

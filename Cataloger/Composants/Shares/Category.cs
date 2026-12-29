@@ -1,18 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using Cataloger.Composantes;
-using Cataloger.Views;
+using Cataloger.Composants.Bases;
+using Cataloger.Composants.InterfacesViews;
 
 namespace Cataloger.Composants
 {
-    public partial class Category : CatalogerChildComposante, ICategoryView
+    public partial class Category : CatalogerView, ICategoryView
     {
         public Category()
         {

@@ -3,18 +3,16 @@ using BaseWinform.Composantes;
 using BaseWinform.Entites;
 using BaseWinform.Forms;
 using BaseWinform.Services;
-using Cataloger.Composantes;
+using Cataloger.Composants.Bases;
 using Cataloger.Presenters;
-using DevExpress.Utils;
 using Zzz.App.Core.Configuration;
-using static Zzz.App.Core.ConstantesNoyau;
 
 namespace Cataloger
 {
     public partial class MainForm : BaseForm
     {
 
-        private CatalogerComposante? activeComposante = null;
+        private CatalogerView? activeComposante = null;
         private bool suspendMajEtatControl = false;
 
         private readonly IConfigurationApp? config = null; 
@@ -29,8 +27,10 @@ namespace Cataloger
             NavigationService navigationService,
             IConfigurationApp config,
             SystemParameterService systemParametersPresenter,
+            DevExpressRestoreService restaureService,
+
             IsDesignModeService isDesignModeService
-        ) : base(navigationService, isDesignModeService)
+        ) : base(navigationService, restaureService, isDesignModeService)
         {
             this.systemParametersPresenter = systemParametersPresenter;
             this.config = config;
@@ -46,7 +46,7 @@ namespace Cataloger
         {
             suspendMajEtatControl = true;            
             zoneTravail.Controls.Clear();
-            zoneTravail.Controls.Add((CatalogerComposante)composante);
+            zoneTravail.Controls.Add((CatalogerView)composante);
             suspendMajEtatControl = false;
         }
 
@@ -54,7 +54,7 @@ namespace Cataloger
         {
             suspendMajEtatControl = true;
             zoneTravail.Controls.Clear();
-            zoneTravail.Controls.Add((CatalogerComposante)composante);
+            zoneTravail.Controls.Add((CatalogerView)composante);
             suspendMajEtatControl = false;
         }
 

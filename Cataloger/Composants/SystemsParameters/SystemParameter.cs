@@ -1,24 +1,26 @@
+using System.ComponentModel;
 using BaseWinform.Attributes;
 using BaseWinform.Composantes;
 using Cataloger.Communs;
-using Cataloger.Composantes;
+using Cataloger.Composants.Bases;
+using Cataloger.Composants.InterfacesViews;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
-using Cataloger.Views;
 using DevExpress.LookAndFeel;
 
 namespace Cataloger.Composants
 {
-    public partial class SystemParameter : CatalogerComposante, ISystemParameterView
+    public partial class SystemParameter : CatalogerView, ISystemParameterView
     {
         public event EventHandler? OnSkinStyleChanged;
 
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public SystemParameterDto? SkinStyleActif { get; set; } 
 
         public SystemParameter()
         {
             InitializeComponent();
-            BaseEditIgnoreIsDirtyHelper.SetIgnoreIsDirty(cbboxSkinStyle, true);
+            BaseEditIgnoreIsDirtyHelper.SetIgnoreIsDirty(cbboxSkinStyle.Name, true);
         }
 
         public void LoadSkinStyles(
