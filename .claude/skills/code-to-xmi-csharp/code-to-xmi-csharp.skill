@@ -1,0 +1,42 @@
+{
+  "name": "code-to-xmi-csharp",
+  "display_name": "C# Code to XMI (Enterprise Architect)",
+  "description": "Analyze C# code and generate Enterprise Architect XMI models from classes, interfaces, enums and relationships",
+  "version": "1.0.0",
+  "author": "Claude",
+  "keywords": [
+    "UML",
+    "XMI",
+    "Enterprise Architect",
+    "C#",
+    ".NET",
+    "code analysis",
+    "architecture"
+  ],
+  "compatibility": {
+    "platforms": ["Claude Code"],
+    "requirements": ["Node.js 16+"],
+    "tested_on": ["Node.js 18+", "Node.js 20+"]
+  },
+  "features": {
+    "extract_classes": true,
+    "extract_interfaces": true,
+    "extract_enums": true,
+    "extract_inheritance": true,
+    "extract_implementations": true,
+    "recursive_scan": true,
+    "ea_compatible_xmi": true
+  },
+  "primary_commands": [
+    "node analyze-csharp-to-xmi.mjs <path>"
+  ],
+  "trigger_keywords": [
+    "analyze C# code",
+    "generate UML from C#",
+    "export to Enterprise Architect",
+    "create XMI from .cs files",
+    "C# architecture diagram",
+    "UML model from C#"
+  ],
+  "license": "Proprietary. See LICENSE.txt for complete terms."
+}

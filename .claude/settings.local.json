@@ -8,7 +8,13 @@
       "Bash(powershell.exe -NonInteractive -ExecutionPolicy Bypass -Command '$raw=[Console]::In.ReadToEnd\\(\\);$json=$raw|ConvertFrom-Json;$f=$json.tool_input.file_path;if\\($null -ne $f -and $f -match \"\\\\.cs$\"\\){echo \"would format: $f\"}')",
       "PowerShell(Get-Content 'C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\.claude\\\\settings.json' | ConvertFrom-Json | Select-Object -ExpandProperty hooks | Select-Object -ExpandProperty PostToolUse | ForEach-Object { $_.hooks | ForEach-Object { $_.command } })",
       "PowerShell(dotnet format *)",
-      "Bash(where gh *)"
+      "Bash(where gh *)",
+      "Bash(node *)",
+      "PowerShell(node \"C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\.claude\\\\skills\\\\code-to-xmi-csharp\\\\analyze-csharp-to-xmi.mjs\" \"C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\Cataloger\" 2>&1)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(& \"C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\analyze-csharp-to-xmi.ps1\" 2>&1)",
+      "PowerShell(node \"C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\.claude\\\\skills\\\\code-to-xmi-csharp\\\\analyze-csharp-to-xmi.mjs\" \"C:\\\\Users\\\\Public\\\\Developpement\\\\Cataloger\\\\Cataloger.Core\\\\Entities\" \"Cataloger.Core\" 2>&1)",
+      "PowerShell(python --version 2>&1; python3 --version 2>&1; pwsh --version 2>&1)"
     ]
   }
 }

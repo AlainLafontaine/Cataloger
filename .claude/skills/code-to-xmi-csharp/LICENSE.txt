@@ -1,0 +1,41 @@
+Proprietary Software License
+
+Copyright (c) 2024 Anthropic. All Rights Reserved.
+
+LICENSE GRANT
+Anthropic grants you a limited, personal, non-exclusive, revocable, 
+non-transferable license to use this skill ("the Skill") solely for:
+
+1. Personal development purposes
+2. Private projects in your organization
+3. Architecture documentation and analysis
+4. Generation of Enterprise Architect XMI models
+
+RESTRICTIONS
+You may NOT:
+- Redistribute or resell the Skill or its outputs
+- Modify, reverse-engineer, or decompile the Skill
+- Use the Skill for commercial purposes without additional licensing
+- Claim ownership of the Skill or its code
+- Remove or modify this license notice
+
+DISCLAIMERS
+This Skill is provided "AS-IS" without warranty of any kind, express 
+or implied. Anthropic makes no guarantees regarding:
+- Accuracy of generated UML models
+- Completeness of code analysis
+- Compatibility with all Enterprise Architect versions
+- Performance on large codebases
+
+LIMITATION OF LIABILITY
+Anthropic shall not be liable for any damages resulting from:
+- Use or inability to use the Skill
+- Loss of data or analysis accuracy
+- Integration issues with external tools
+
+TERMINATION
+This license is effective until terminated. Anthropic may terminate 
+your license immediately if you violate any terms.
+
+CONTACT
+For licensing questions or commercial use, contact Anthropic.
