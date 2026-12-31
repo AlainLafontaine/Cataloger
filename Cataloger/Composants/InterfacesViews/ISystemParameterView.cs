@@ -1,3 +1,4 @@
+
 using Cataloger.Core.Entities.SystemsParameters.Dto;
 
 namespace Cataloger.Composants.InterfacesViews
