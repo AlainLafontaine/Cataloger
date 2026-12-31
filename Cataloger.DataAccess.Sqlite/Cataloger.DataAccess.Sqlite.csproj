@@ -16,12 +16,12 @@
 
   <ItemGroup>
     <None Update="catalog_initiale.sqlite">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <TargetPath>catalog.sqlite</TargetPath>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <TargetPath>db\catalog.sqlite</TargetPath>
     </None>
     <None Update="catalog_test_data.sqlite">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
-      <TargetPath>catalog.sqlite</TargetPath>
+      <TargetPath>db\catalog.sqlite</TargetPath>
     </None>
    </ItemGroup>
 

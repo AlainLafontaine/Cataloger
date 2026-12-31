@@ -50,6 +50,10 @@
     <None Update="appsettings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="catalog_list.sqlite">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <TargetPath>catalog_list.sqlite</TargetPath>
+    </None>
     <None Update="securite.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
