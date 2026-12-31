@@ -61,7 +61,7 @@ namespace Cataloger
                 skinStyle.Section = "Skin style";
                 skinStyle.Key = "Actif";
                 skinStyle.Description = "Skin style actif de l'application";
-                skinStyle.ValString = "WXI";
+                skinStyle.ValString = "The Bezier";
             }
             UserLookAndFeel.Default.SetSkinStyle(skinStyle.ValString);
 
