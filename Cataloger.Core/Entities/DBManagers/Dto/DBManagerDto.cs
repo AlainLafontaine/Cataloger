@@ -8,9 +8,13 @@ namespace Cataloger.Core.Entities.DBManagers.Dto
 
         [Required]
         [MaxLength(256)]
-        public string FullPath { get; set; } = string.Empty;
+        public string DataSource { get; set; } = string.Empty;
 
+        [Required]
         [MaxLength(64)]
         public string Name { get; set; } = string.Empty;
+
+        [Required]
+        public bool Actif { get; set; } = false;
     }
 }

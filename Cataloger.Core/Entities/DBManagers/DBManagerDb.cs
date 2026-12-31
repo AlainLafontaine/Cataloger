@@ -3,6 +3,7 @@ using Zzz.App.Core.Donnees;
 
 namespace Cataloger.Core.Entities.DBManagers
 {
+    [TableBd("CAT_DATABASE")]
     public class DBManagerDb
     {
         [ClePrimaire]
@@ -12,11 +13,14 @@ namespace Cataloger.Core.Entities.DBManagers
 
         [Required]
         [MaxLength(256)]
-        [ChampBd("LDB_FULL_PATH")]
-        public string FullPath { get; set; } = string.Empty;
+        [ChampBd("LDB_DATA_SOURC")]
+        public string DataSource { get; set; } = string.Empty;
 
         [MaxLength(64)]
         [ChampBd("LDB_NAME")]
         public string Name { get; set; } = string.Empty;
+
+        [ChampBd("LDB_ACTIF")]
+        public bool Actif { get; set; } = false;
     }
 }
