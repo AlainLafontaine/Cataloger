@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cataloger.DataAccess.Sqlite\Cataloger.DataAccess.Sqlite.csproj" />
+    <ProjectReference Include="..\Zzz.App.Core.AccesDonnees.Sqlite.Sql\Zzz.App.Core.AccesDonnees.Sqlite.Sql.csproj" />
+  </ItemGroup>
+
+</Project>
