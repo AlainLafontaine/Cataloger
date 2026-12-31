@@ -34,6 +34,7 @@ namespace Cataloger.Controls
             btnLibraryMngr = new BtnNavigation();
             btnPropect = new BtnNavigation();
             btnTest = new BtnNavigation();
+            btnCataloger = new BtnNavigation();
             SuspendLayout();
             // 
             // btnSystemParam
@@ -66,12 +67,12 @@ namespace Cataloger.Controls
             btnSystemParam.AppearancePressed.Options.UseBorderColor = true;
             btnSystemParam.AppearancePressed.Options.UseForeColor = true;
             btnSystemParam.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            btnSystemParam.IgnoreGuardSiDirty = false;
             btnSystemParam.Location = new Point(21, 381);
             btnSystemParam.LookAndFeel.UseDefaultLookAndFeel = false;
             btnSystemParam.Name = "btnSystemParam";
-            btnSystemParam.NavigationService = null;
             btnSystemParam.PermetPrecedent = false;
-            btnSystemParam.Size = new Size(118, 47);
+            btnSystemParam.Size = new Size(108, 47);
             btnSystemParam.TabIndex = 3;
             btnSystemParam.Text = "Parameters";
             btnSystemParam.TypeBtn = TypeBtnKind.none;
@@ -109,11 +110,11 @@ namespace Cataloger.Controls
             btnLibraryMngr.AppearancePressed.Options.UseBorderColor = true;
             btnLibraryMngr.AppearancePressed.Options.UseForeColor = true;
             btnLibraryMngr.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            btnLibraryMngr.Location = new Point(21, 78);
+            btnLibraryMngr.IgnoreGuardSiDirty = false;
+            btnLibraryMngr.Location = new Point(16, 16);
             btnLibraryMngr.LookAndFeel.UseDefaultLookAndFeel = false;
-            btnLibraryMngr.Margin = new Padding(16, 8, 16, 8);
+            btnLibraryMngr.Margin = new Padding(16, 16, 16, 8);
             btnLibraryMngr.Name = "btnLibraryMngr";
-            btnLibraryMngr.NavigationService = null;
             btnLibraryMngr.PermetPrecedent = false;
             btnLibraryMngr.Size = new Size(118, 46);
             btnLibraryMngr.TabIndex = 6;
@@ -151,10 +152,11 @@ namespace Cataloger.Controls
             btnPropect.AppearancePressed.Options.UseBorderColor = true;
             btnPropect.AppearancePressed.Options.UseForeColor = true;
             btnPropect.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            btnPropect.Location = new Point(21, 21);
+            btnPropect.IgnoreGuardSiDirty = false;
+            btnPropect.Location = new Point(16, 78);
             btnPropect.LookAndFeel.UseDefaultLookAndFeel = false;
+            btnPropect.Margin = new Padding(16, 8, 16, 8);
             btnPropect.Name = "btnPropect";
-            btnPropect.NavigationService = null;
             btnPropect.PermetPrecedent = false;
             btnPropect.Size = new Size(118, 46);
             btnPropect.TabIndex = 5;
@@ -192,11 +194,11 @@ namespace Cataloger.Controls
             btnTest.AppearancePressed.Options.UseBorderColor = true;
             btnTest.AppearancePressed.Options.UseForeColor = true;
             btnTest.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
-            btnTest.Location = new Point(21, 140);
+            btnTest.IgnoreGuardSiDirty = false;
+            btnTest.Location = new Point(16, 202);
             btnTest.LookAndFeel.UseDefaultLookAndFeel = false;
             btnTest.Margin = new Padding(16, 8, 16, 8);
             btnTest.Name = "btnTest";
-            btnTest.NavigationService = null;
             btnTest.PermetPrecedent = false;
             btnTest.Size = new Size(118, 46);
             btnTest.TabIndex = 4;
@@ -204,16 +206,59 @@ namespace Cataloger.Controls
             btnTest.TypeBtn = TypeBtnKind.none;
             btnTest.URL = "Tests";
             // 
+            // btnCataloger
+            // 
+            btnCataloger.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            btnCataloger.Appearance.BackColor = SystemColors.Control;
+            btnCataloger.Appearance.BorderColor = Color.Transparent;
+            btnCataloger.Appearance.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCataloger.Appearance.ForeColor = SystemColors.ControlText;
+            btnCataloger.Appearance.Options.UseBackColor = true;
+            btnCataloger.Appearance.Options.UseBorderColor = true;
+            btnCataloger.Appearance.Options.UseFont = true;
+            btnCataloger.Appearance.Options.UseForeColor = true;
+            btnCataloger.AppearanceDisabled.BackColor = Color.FromArgb(248, 248, 248);
+            btnCataloger.AppearanceDisabled.BorderColor = Color.FromArgb(255, 255, 255);
+            btnCataloger.AppearanceDisabled.ForeColor = Color.FromArgb(128, 128, 128);
+            btnCataloger.AppearanceDisabled.Options.UseBackColor = true;
+            btnCataloger.AppearanceDisabled.Options.UseBorderColor = true;
+            btnCataloger.AppearanceDisabled.Options.UseForeColor = true;
+            btnCataloger.AppearanceHovered.BackColor = Color.FromArgb(221, 221, 221);
+            btnCataloger.AppearanceHovered.BorderColor = Color.FromArgb(221, 221, 221);
+            btnCataloger.AppearanceHovered.ForeColor = SystemColors.ControlText;
+            btnCataloger.AppearanceHovered.Options.UseBackColor = true;
+            btnCataloger.AppearanceHovered.Options.UseBorderColor = true;
+            btnCataloger.AppearanceHovered.Options.UseForeColor = true;
+            btnCataloger.AppearancePressed.BackColor = Color.FromArgb(204, 204, 204);
+            btnCataloger.AppearancePressed.BorderColor = Color.FromArgb(204, 204, 204);
+            btnCataloger.AppearancePressed.ForeColor = SystemColors.ControlText;
+            btnCataloger.AppearancePressed.Options.UseBackColor = true;
+            btnCataloger.AppearancePressed.Options.UseBorderColor = true;
+            btnCataloger.AppearancePressed.Options.UseForeColor = true;
+            btnCataloger.ButtonStyle = DevExpress.XtraEditors.Controls.BorderStyles.Simple;
+            btnCataloger.IgnoreGuardSiDirty = false;
+            btnCataloger.Location = new Point(16, 140);
+            btnCataloger.LookAndFeel.UseDefaultLookAndFeel = false;
+            btnCataloger.Margin = new Padding(16, 8, 16, 8);
+            btnCataloger.Name = "btnCataloger";
+            btnCataloger.PermetPrecedent = false;
+            btnCataloger.Size = new Size(118, 46);
+            btnCataloger.TabIndex = 7;
+            btnCataloger.Text = "Cataloger";
+            btnCataloger.TypeBtn = TypeBtnKind.none;
+            btnCataloger.URL = "propects";
+            // 
             // LeftSideToolbar
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(btnCataloger);
             Controls.Add(btnSystemParam);
             Controls.Add(btnLibraryMngr);
             Controls.Add(btnPropect);
             Controls.Add(btnTest);
             Name = "LeftSideToolbar";
-            Size = new Size(160, 449);
+            Size = new Size(150, 449);
             ResumeLayout(false);
         }
 
@@ -223,5 +268,6 @@ namespace Cataloger.Controls
         private BtnNavigation btnLibraryMngr;
         private BtnNavigation btnPropect;
         private BtnNavigation btnTest;
+        private BtnNavigation btnCataloger;
     }
 }

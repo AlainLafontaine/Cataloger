@@ -1,4 +1,4 @@
-﻿namespace Cataloger
+namespace Cataloger
 {
     partial class MainForm
     {
@@ -40,17 +40,15 @@
             leftSideToolbar.Dock = DockStyle.Left;
             leftSideToolbar.Location = new Point(0, 0);
             leftSideToolbar.Name = "leftSideToolbar";
-       //     leftSideToolbar.NomComposante = "Le nom de la composante (BaseCtrl, propriéte NomComposante)";
-            leftSideToolbar.Size = new Size(155, 634);
+            leftSideToolbar.Size = new Size(155, 868);
             leftSideToolbar.TabIndex = 0;
             // 
             // statutBar
             // 
             statutBar.Dock = DockStyle.Bottom;
-            statutBar.Location = new Point(155, 550);
+            statutBar.Location = new Point(155, 825);
             statutBar.Name = "statutBar";
-         //   statutBar.NomComposante = "Le nom de la composante (BaseCtrl, propriéte NomComposante)";
-            statutBar.Size = new Size(1303, 84);
+            statutBar.Size = new Size(1303, 43);
             statutBar.TabIndex = 1;
             // 
             // zoneTravail
@@ -58,7 +56,7 @@
             zoneTravail.Dock = DockStyle.Fill;
             zoneTravail.Location = new Point(155, 0);
             zoneTravail.Name = "zoneTravail";
-            zoneTravail.Size = new Size(1303, 550);
+            zoneTravail.Size = new Size(1303, 825);
             zoneTravail.TabIndex = 2;
             // 
             // separatorControl
@@ -76,11 +74,12 @@
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1458, 634);
+            ClientSize = new Size(1458, 868);
             Controls.Add(separatorControl);
             Controls.Add(zoneTravail);
             Controls.Add(statutBar);
             Controls.Add(leftSideToolbar);
+            MinimumSize = new Size(1440, 900);
             Name = "MainForm";
             Text = "Cataloger";
             Load += MainForm_Load;
