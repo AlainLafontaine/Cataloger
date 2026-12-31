@@ -69,6 +69,12 @@ namespace Cataloger
 
         private void MainForm_Load(object sender, EventArgs e)
         {
+            if (config is null) throw new ArgumentNullException(nameof(config));
+
+            // Chargement de la première composante
+            bool modeTest = bool.Parse(config["App:Demarrer:ModeTest"]) || (Control.ModifierKeys & Keys.Control) == Keys.Control;
+
+            navigationService!.ShowPremierePage(config[modeTest ? "App:Demarrer:PresenterTest" : "App:Demarrer:Presenter"]);
         }
 
         private void DisplayWinformActionMessage(WinformActionMessage msg)
