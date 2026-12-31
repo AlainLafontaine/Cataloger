@@ -1,11 +1,9 @@
 using System.ComponentModel;
-using BaseWinform.Attributes;
 using BaseWinform.Composantes;
 using Cataloger.Communs;
 using Cataloger.Composants.Bases;
 using Cataloger.Composants.InterfacesViews;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
-using DevExpress.LookAndFeel;
 
 namespace Cataloger.Composants
 {
