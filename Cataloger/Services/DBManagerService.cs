@@ -1,4 +1,5 @@
 using BaseWinform.AccesAction;
+using Cataloger.Core.Entities.DBManagers.Dto;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
 
 namespace Cataloger.Services
@@ -10,9 +11,13 @@ namespace Cataloger.Services
         public bool NewDataBase(string dataSource, bool displayMsg = false)
         {
             bool success = false;
+            DBManagerDto dBManager = new();
 
-            if (System.Diagnostics.Debugger.IsAttached) System.Diagnostics.Debugger.Break();
-            post<SystemParameterDto>("new-databases", null, out _,
+            dBManager.DataSource = dataSource;
+            dBManager.Name = Path.GetFileName(dataSource).Split('.')[0];
+            dBManager.Actif = false;
+
+            post<DBManagerDto>("new-databases", dBManager, out _,
                 Succes: (dto) =>
                 {
                     success = true;
@@ -21,6 +26,5 @@ namespace Cataloger.Services
             );
             return success;
         }
-
     }
 }
