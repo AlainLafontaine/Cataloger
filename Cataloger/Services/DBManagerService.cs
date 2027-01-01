@@ -5,7 +5,12 @@ namespace Cataloger.Services
 {
     public class DBManagerService : PresenterDirectAccessAction
     {
-        public DBManagerService() { }
+        private readonly DataSharedService dataSharedService;
+
+        public DBManagerService(DataSharedService dataSharedService)
+        {
+            this.dataSharedService = dataSharedService;
+        }
 
         public IEnumerable<DBManagerDto>? GetListDBManager()
         {
@@ -29,6 +34,10 @@ namespace Cataloger.Services
                 Succes: (dto) =>
                 {
                     success = true;
+
+                    if (dataSharedService.DBManagers is null) dataSharedService.DBManagers = new List<DBManagerDto>();
+
+                    dataSharedService.DBManagers!.Add(dto!);
                     return displayMsg;
                 }
             );

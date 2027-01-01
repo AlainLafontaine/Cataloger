@@ -11,13 +11,13 @@ namespace Cataloger.Services
             set => _dataSource = value;
         }
 
-        public IEnumerable<DBManagerDto>? DBManagers {
+        public List<DBManagerDto>? DBManagers {
             get => _dbManagers;
             set => _dbManagers = value;
         }
 
         private static string _dataSource = string.Empty;
-        private static IEnumerable<DBManagerDto>? _dbManagers = null;
+        private static List<DBManagerDto>? _dbManagers = null;
 
         public DataSharedService() { }
 

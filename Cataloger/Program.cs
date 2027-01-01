@@ -58,7 +58,7 @@ namespace Cataloger
             SystemParameterDto? skinStyle = sysParamService!.GetSystemParameter("Skin style", "Actif");
 
             // La liste des base de données
-            dataSharedService.DBManagers = dbManagerService.GetListDBManager();
+            dataSharedService.DBManagers = dbManagerService.GetListDBManager()?.ToList();
 
             // La liste des base de données
             if (dataSharedService.DBManagers is not null)
