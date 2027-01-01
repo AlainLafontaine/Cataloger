@@ -30,7 +30,7 @@ namespace Cataloger.Services
             dBManager.Name = Path.GetFileName(dataSource).Split('.')[0];
             dBManager.Actif = false;
 
-            post<DBManagerDto>("new-databases", dBManager, out _,
+            post<DBManagerDto>("db-managers", dBManager, out _,
                 Succes: (dto) =>
                 {
                     success = true;

@@ -4,60 +4,66 @@ using Cataloger.Core.Repositories;
 using Zzz.App.Core.Actions;
 using Zzz.App.Core.Actions.Http;
 using Zzz.App.Core.Donnees;
+using Zzz.App.Core.Entites;
 using Zzz.App.Core.Logging;
 using Zzz.App.Core.Securite;
 
 namespace Cataloger.Business.DBManagers
 {
-    public class NewDataBaseRequete : Requete
+    public class CreateDBManagerRequete : Requete
     {
         [HttpBody]
         public DBManagerDto DBManager { get; set; } = default(DBManagerDto)!;
     }
 
-    public class NewDataBaseReponse : Reponse
+    public class CreateDBManagerReponse : Reponse
     {
         [HttpBody]
         public DBManagerDto DBManager { get; set; } = default(DBManagerDto)!;
-
     }
 
-    [PostApi("new-databases", "Crée une nouvelle base de données")]
-    public class NewDataBaseAction : SecureActionBase<NewDataBaseRequete, NewDataBaseReponse>
+    [PostApi("db-managers", "Crée une nouvelle base de données")]
+    public class CreateDBManagerAction : SecureActionBase<CreateDBManagerRequete, CreateDBManagerReponse>
     {
         private readonly IConnexion connexion;
-        private readonly IDBManagerRepository dBManagerRepository;
+        private readonly IDBManagerRepository dbManagerRepository;
 
-        public NewDataBaseAction(
+        public CreateDBManagerAction(
             ILogger logger,
             IGestionnaireSecurite gs,
             IConnexion connexion,
-            IDBManagerRepository dBManagerRepository
+            IDBManagerRepository dbManagerRepository
         ) : base(logger, gs)
         {
             this.connexion = connexion;
-            this.dBManagerRepository = dBManagerRepository;
+            this.dbManagerRepository = dbManagerRepository;
         }
 
-        public override bool VerifierPermissions(NewDataBaseRequete requete)
+        public override bool VerifierPermissions(CreateDBManagerRequete requete)
         {
             return true;
         }
 
-        protected override NewDataBaseReponse ExecuterSiAutorise(NewDataBaseRequete requete)
+        protected override CreateDBManagerReponse ExecuterSiAutorise(CreateDBManagerRequete requete)
         {
             var reponse = this.CreerReponse();
+
+            if (requete.DBManager == null)
+            {
+                reponse.AddMsg(new BadRequestHttpActionMessage("DBManager est obligatoire"));
+                return reponse;
+            }
+
+/*
             string fileToCopy = AppContext.BaseDirectory + "db\\catalog.sqlite";
 
             File.Copy(fileToCopy, requete.DBManager.DataSource, true);
-
+*/
             try
             {
-                dBManagerRepository.Ajouter(requete.DBManager);
+                dbManagerRepository.Ajouter(requete.DBManager);
                 connexion.Save();
-
                 reponse.DBManager = requete.DBManager;
-                reponse.Succes();
             }
             catch (Exception ex)
             {

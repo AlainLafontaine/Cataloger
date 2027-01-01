@@ -63,8 +63,8 @@ namespace Cataloger.Business.ParametresSystemes
                     return reponse;
                 }
 
-                this.systemParameterRepository.Supprimer(parametreSysteme);
-                this.connexion.Save();
+                systemParameterRepository.Supprimer(parametreSysteme);
+                connexion.Save();
             }
             else
             {

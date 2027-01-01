@@ -9,18 +9,18 @@ using Zzz.App.Core.Securite;
 
 namespace Cataloger.Business.DBManagers
 {
-    public class GetListDataBaseRequete : Requete
+    public class GetListDBManagerRequete : Requete
     {
     }
 
-    public class GetListDataBaseReponse : Reponse
+    public class GetListDBManagerReponse : Reponse
     {
         [HttpBody]
         public IEnumerable<DBManagerDto> DBManagers { get; set; } = default(IEnumerable<DBManagerDto>)!;
     }
 
     [GetApi("db-managers", "Obtenir la liste des base de données")]
-    public class GetListDBManagerAction : SecureActionBase<GetListDataBaseRequete, GetListDataBaseReponse>
+    public class GetListDBManagerAction : SecureActionBase<GetListDBManagerRequete, GetListDBManagerReponse>
     {
         private readonly IConnexion connexion;
         private readonly IDBManagerRepository dBManagerRepository;
@@ -36,12 +36,12 @@ namespace Cataloger.Business.DBManagers
             this.dBManagerRepository = dBManagerRepository;
         }
 
-        public override bool VerifierPermissions(GetListDataBaseRequete requete)
+        public override bool VerifierPermissions(GetListDBManagerRequete requete)
         {
             return true;
         }
 
-        protected override GetListDataBaseReponse ExecuterSiAutorise(GetListDataBaseRequete requete)
+        protected override GetListDBManagerReponse ExecuterSiAutorise(GetListDBManagerRequete requete)
         {
             var reponse = this.CreerReponse();
             reponse.DBManagers = dBManagerRepository.ObtenirListe<DBManagerDto>();
