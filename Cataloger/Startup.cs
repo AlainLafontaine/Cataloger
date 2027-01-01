@@ -7,6 +7,7 @@ using Cataloger.Composants.InterfacesViews;
 using Cataloger.DataAccess;
 using Cataloger.DataAccess.Sqlite.Repositories;
 using Cataloger.Presenters.Bases;
+using Cataloger.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Zzz.App.Core.Donnees;
 using Zzz.App.Core.Extensions;

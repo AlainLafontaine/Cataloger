@@ -1,12 +1,20 @@
 using BaseWinform.AccesAction;
 using Cataloger.Core.Entities.DBManagers.Dto;
-using Cataloger.Core.Entities.SystemsParameters.Dto;
 
 namespace Cataloger.Services
 {
     public class DBManagerService : PresenterDirectAccessAction
     {
         public DBManagerService() { }
+
+        public IEnumerable<DBManagerDto>? GetListDBManager()
+        {
+            IEnumerable<DBManagerDto>? dtos = null;
+
+            get("db-managers", out dtos);
+            return dtos!;
+        }
+
 
         public bool NewDataBase(string dataSource, bool displayMsg = false)
         {

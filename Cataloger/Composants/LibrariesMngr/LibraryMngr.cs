@@ -23,6 +23,11 @@ namespace Cataloger.Composants.LibrariesMngr
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool LocateDatabaseEnable { get; set; }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public bool ChoixDatabaseEnable {
+            get => btnDatabaseBrowser.Enabled;
+            set => btnDatabaseBrowser.Enabled = value;
+        }
 
         /// <summary>
         /// Constructeur de la vue pour la gestion de la librairie

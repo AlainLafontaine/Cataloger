@@ -17,6 +17,8 @@ namespace Cataloger.Composants.InterfacesViews
         bool SelectDatabaseEnable { get; set; }
         bool LocateDatabaseEnable { get; set; }
 
+        bool ChoixDatabaseEnable { get; set; }
+
         // ---------------------------------------------------
         // --- Les méthodes                                ---
         // ---------------------------------------------------

@@ -6,7 +6,6 @@ using Zzz.App.Core.Actions.Http;
 using Zzz.App.Core.Donnees;
 using Zzz.App.Core.Logging;
 using Zzz.App.Core.Securite;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Cataloger.Business.DBManagers
 {

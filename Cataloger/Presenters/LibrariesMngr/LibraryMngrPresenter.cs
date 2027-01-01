@@ -2,22 +2,27 @@ using System.IO;
 using BaseWinform.Attributes;
 using BaseWinform.Controls;
 using Cataloger.Composants.InterfacesViews;
+using Cataloger.Core.Entities.DBManagers.Dto;
+using Cataloger.Modals;
 using Cataloger.Presenters.Bases;
 using Cataloger.Services;
+using Zzz.App.Service.Core;
 
 namespace Cataloger.Presenters.LibrariesMngr
 {
     [PresenterURL("libraries-manager")]
     public class LibraryMngrPresenter : CatalogerPresenter<ILibraryMngrView>
     {
+        private readonly DataSharedService dataSharedService;
         private readonly DBManagerService dBManagerService;
-
 
         public LibraryMngrPresenter(
             ILibraryMngrView view,
+            DataSharedService dataSharedService,
             DBManagerService dBManagerService
         ) : base(view)
         {
+            this.dataSharedService = dataSharedService;
             this.dBManagerService = dBManagerService;
         }
 
@@ -68,6 +73,9 @@ namespace Cataloger.Presenters.LibrariesMngr
 
             BtnActionDisponible(IsDirty, [btnEnregistrerId, btnAnnulerId]);
 
+            bool enable = dataSharedService.DBManagers!.Count() > 1;
+
+            Composante!.ChoixDatabaseEnable = enable;
         }
 
         private void HandleNewDatabase(object? sender, EventArgs e)
@@ -82,7 +90,20 @@ namespace Cataloger.Presenters.LibrariesMngr
 
         private void HandleSelecDatabase(object? sender, EventArgs e)
         {
+            if (dataSharedService.DBManagers is null) return;
 
+            ChoixDBDlg dlg = new();
+
+            dlg.RemplirListe(dataSharedService.DBManagers);
+            if (dlg.ShowDialog() == DialogResult.OK)
+            {
+                DBManagerDto? reponse = dlg.ObtenirReponse();
+
+                if (reponse != null)
+                {
+                    
+                }
+            }
         }
 
         private void HandleLocateDataBase(object? sender, EventArgs e)

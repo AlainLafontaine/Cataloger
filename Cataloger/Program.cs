@@ -1,15 +1,18 @@
 using BaseWinform.AccesAction;
 using BaseWinform.Services;
 using Cataloger.Composants.Bases;
+using Cataloger.Core.Entities.DBManagers.Dto;
 using Cataloger.Core.Entities.SystemsParameters.Dto;
 using Cataloger.Presenters;
 using Cataloger.Presenters.Bases;
+using Cataloger.Services;
 using DevExpress.LookAndFeel;
 using DevExpress.Skins;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Zzz.App.Core.Configuration;
+using Zzz.App.Core.Donnees;
 using Zzz.App.Core.IoC;
 
 namespace Cataloger
@@ -42,7 +45,8 @@ namespace Cataloger
             var navigationService = host.Services.GetRequiredService<NavigationService>();
             var restaureService = host.Services.GetRequiredService<DevExpressRestoreService>();
             var sysParamService = host.Services.GetRequiredService<SystemParameterService>();
-
+            var dbManagerService = host.Services.GetRequiredService<DBManagerService>();
+            var dataSharedService = host.Services.GetRequiredService<DataSharedService>();
 
             PresenterDirectAccessAction.Init("Cataloger.Business.dll");
             PresenterDirectAccessAction.factory = factory;
@@ -53,6 +57,23 @@ namespace Cataloger
             // Appliquer le skin DevExpress
             SystemParameterDto? skinStyle = sysParamService!.GetSystemParameter("Skin style", "Actif");
 
+            // La liste des base de données
+            dataSharedService.DBManagers = dbManagerService.GetListDBManager();
+
+            // La liste des base de données
+            if (dataSharedService.DBManagers is not null)
+            {
+                var connexion = host.Services.GetRequiredService<IConnexion>();
+
+                foreach (DBManagerDto db in dataSharedService.DBManagers)
+                {
+                    if (db.Actif)
+                    {
+
+                    }
+                }
+            }
+           
             // Si pas de skin style défini dans les paramètres systèmes, on utilise un skin par défaut
             if (skinStyle == null)
             {
